@@ -1,0 +1,15 @@
+yfinance==1.3.0
+pandas
+numpy
+ta
+scikit-learn
+xgboost
+prophet
+transformers
+torch
+groq
+python-dotenv
+streamlit
+plotly
+requests
+mplfinance
