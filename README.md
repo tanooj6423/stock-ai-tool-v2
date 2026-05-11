@@ -1,5 +1,5 @@
 ---
-title: Stock AI Tool
+title: Stock AI Tool V2
 emoji: 📈
 colorFrom: green
 colorTo: blue
@@ -18,7 +18,7 @@ pinned: false
 <img src="https://img.shields.io/badge/NSE-Live%20Data-blue?style=for-the-badge"/>
 <img src="https://img.shields.io/badge/AI-Llama%203-8A2BE2?style=for-the-badge"/>
 
-# NSE Stock Intelligence Platform
+# NSE Stock Intelligence Platform v2
 
 ### Professional-grade AI equity analysis for Indian markets
 
@@ -36,11 +36,12 @@ A full-stack quantitative research platform combining machine learning, natural 
 
 | Module | Technology | Function |
 |---|---|---|
-| Signal engine | XGBoost + 15 features | Buy/sell signal with confidence score |
+| Signal engine | XGBoost + RandomForest Ensemble | Buy/sell signal with confidence score |
 | Price forecast | Facebook Prophet | 30-day trend projection with confidence bands |
 | Sentiment layer | finBERT NLP | Real-time news sentiment scoring |
-| AI analyst | Llama 3 via Groq | Structured plain-English trade thesis |
+| AI analyst | Llama 3.3 via Groq | Structured plain-English trade thesis |
 | Screener | Multi-model voting | Full watchlist ranked by signal strength |
+| Portfolio tracker | Live P&L | Holdings analysis with allocation chart |
 | Fundamentals | yfinance API | P/E, market cap, beta, 52-week range |
 
 ---
@@ -49,21 +50,28 @@ A full-stack quantitative research platform combining machine learning, natural 
 Live NSE price data (yfinance)
 ↓
 Feature engineering — RSI, MACD, Bollinger Bands,
-EMA, SMA cross, ATR, volume ratio, momentum, stochastic
+EMA, SMA cross, ATR, volume ratio, momentum, stochastic,
+Williams %R, CCI, volatility, Nifty correlation
 ↓
-XGBoost classifier trained on 2 years of history
+XGBoost + RandomForest ensemble trained on 2 years of history
 ↓
 Ensemble signal — BUY / SELL + confidence %
 ↓
 finBERT news sentiment overlay
 ↓
-Llama 3 trade thesis generation
+Llama 3.3 70B trade thesis generation
 
 ---
 
 ## Technical indicators
 
-`RSI` `MACD` `MACD Signal` `SMA 20` `SMA 50` `EMA 12` `Bollinger Bands` `ATR` `Stochastic` `Volume Ratio` `Rate of Change` `SMA Cross` `Price to SMA20` `Daily Return` `BB Width`
+`RSI` `MACD` `MACD Signal` `MACD Histogram` `SMA 20` `SMA 50` `SMA 200` `EMA 12` `EMA 26` `Bollinger Bands` `ATR` `Stochastic` `Williams %R` `CCI` `Volume Ratio` `Rate of Change` `SMA Cross` `Price to SMA20` `Price to SMA200` `Daily Return` `BB Width` `Volatility`
+
+---
+
+## Risk metrics
+
+`Sharpe Ratio` `Max Drawdown` `Annual Volatility` `Win Rate` `Nifty 50 Correlation`
 
 ---
 
@@ -72,7 +80,7 @@ Llama 3 trade thesis generation
 | Layer | Tools |
 |---|---|
 | Data | yfinance · NSE API |
-| Models | XGBoost · scikit-learn · Facebook Prophet |
+| Models | XGBoost · RandomForest · scikit-learn · Facebook Prophet |
 | NLP | ProsusAI/finBERT · HuggingFace Transformers |
 | AI | Llama 3.3 70B via Groq API |
 | Frontend | Streamlit · Plotly |
